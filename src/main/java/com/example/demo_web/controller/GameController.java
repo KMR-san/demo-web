@@ -4,6 +4,7 @@ import com.example.demo_web.model.WheatField;
 import com.example.demo_web.service.MachiService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,15 +23,9 @@ public class GameController {
 		return machiService.playTurn(num);
 	}
 
-	@GetMapping("/buy/wheatField")
-	public String buyWheatField(){
-		machiService.buyWheatField();
-		return "麦畑を購入しました！現在の街の施設数が増えました。";
-	}
-
-	@GetMapping("/buy/cafe")
-	public String buyCafe(){
-		machiService.buyCafe();
-		return "カフェを購入しました！現在の街の施設が増えました。";
+	@GetMapping("/buy/{type}")
+	public String buy(@PathVariable String type){
+		machiService.buy(type);
+		return type + "を購入しました！";
 	}
 }

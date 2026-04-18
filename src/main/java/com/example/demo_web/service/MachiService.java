@@ -27,17 +27,16 @@ public class MachiService {
 		return "サイコロ：" + rolledNumber + " | 獲得: " + earned + " | 総所持金: " + coins;
 	}
 
-	public void buyWheatField() {
-		if (coins >= 1) { // 麦畑のコストを１と仮定
+	public String buy(String type){
+		if (type.equals("wheat") && coins >= 1){
 			coins -= 1;
 			myTown.add(new WheatField());
-		}
-	}
-
-	public void buyCafe(){
-		if (coins >= 2) { // カフェのコストを２と仮定
+			return type + "を購入しました！";
+		} else if (type.equals("cafe") && coins >= 2) {
 			coins -= 2;
 			myTown.add(new Cafe());
+			return type + "を購入しました！";
 		}
+		return type + " という施設はありません";
 	}
 }
