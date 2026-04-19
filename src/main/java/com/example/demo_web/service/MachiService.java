@@ -2,10 +2,8 @@ package com.example.demo_web.service;
 
 import com.example.demo_web.dto.BuyResult;
 import com.example.demo_web.dto.GameState;
-import com.example.demo_web.model.Cafe;
 import com.example.demo_web.model.Establishment;
 import com.example.demo_web.model.EstablishmentFactory;
-import com.example.demo_web.model.WheatField;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -18,6 +16,7 @@ public class MachiService {
 
 	private int coins = 3; // 初期所持金
 	private List<Establishment> myTown = new ArrayList<>();
+	private int lastDiceResult;
 
 	public MachiService(EstablishmentFactory factory){
 		this.factory = factory;
@@ -30,6 +29,19 @@ public class MachiService {
 		}
 		coins += earned;
 		return "サイコロ：" + rolledNumber + " | 獲得: " + earned + " | 総所持金: " + coins;
+	}
+
+	public GameState rollDice(){
+		// ダイスを振る（１～６のランダム）
+		int diceRoll = new java.util.Random().nextInt(6) + 1;
+		this.lastDiceResult = diceRoll;
+		// 所持金がどれだけ増えるかを計算する
+		for (Establishment facility: myTown){
+			if (facility.getTriggerNumber() == this.lastDiceResult) {
+				this.coins += 1; // いったん１コイン獲得
+			}
+		}
+		return getGameState(null);
 	}
 
 	public GameState buyEstablishment(String type) {
@@ -56,6 +68,6 @@ public class MachiService {
 
 	public GameState getGameState(BuyResult result){
 		List<Establishment> shopItems = factory.getShopItemList();
-		return new GameState(this.coins, this.myTown, shopItems, result);
+		return new GameState(this.coins, this.myTown, shopItems, result, this.lastDiceResult);
 	}
 }

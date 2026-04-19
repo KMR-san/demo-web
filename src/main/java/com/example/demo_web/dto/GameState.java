@@ -15,4 +15,7 @@ public class GameState {
 
 	// 購入時のみ、ここに結果（メッセージなど）が入る
 	private BuyResult lastBuyResult;
+
+	// ダイスを振った結果を入れる
+	private int lastDiceResult;
 }

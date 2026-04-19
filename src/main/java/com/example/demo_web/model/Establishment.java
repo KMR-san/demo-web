@@ -5,10 +5,13 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public abstract class Establishment {
+public class Establishment {
 	private String name;
-	private int triggerNumber;
+	private int trigger;
 	private int cost;
+	private int reward;
 
-	public abstract int activate(int rolledNumber);
+	public int getEarnings(int diceRoll){
+		return (this.trigger == diceRoll) ? this.reward : 0;
+	}
 }

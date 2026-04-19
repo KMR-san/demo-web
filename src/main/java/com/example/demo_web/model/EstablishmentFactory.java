@@ -15,23 +15,27 @@ public class EstablishmentFactory {
 	}
 
 	public Establishment create(String type) throws IllegalAccessException {
-		// 設定ファイルから価格を取得。なければデフォルト値を設定
-		int cost = config.getPrices().getOrDefault(type, 0);
+		// Configファイルから指定されたタイプの施設情報を取得
+		GameConfig.EstablishmentConfig detail = config.getPrices().get(type);
 
-		return switch (type){
-			case "wheat" -> new WheatField(cost);
-			case "cafe" -> new Cafe(cost);
-			// ほかの施設が増えたらここに追加してく
-			default -> throw new IllegalAccessException("不明な施設タイプです：" + type);
-		};
-	}
+		if (detail == null){
+			throw new IllegalAccessException("未定義の施設タイプです：" + type);
+		}
 
-	public List<Establishment> getShopItemList(){
-		return List.of(
-				new WheatField(config.getPrices().get("wheat")),
-				new Cafe(config.getPrices().get("cafe"))
-				// 今後ここを増やすだけで、ショップと購入ロジックの両方が更新される
+		return new Establishment(
+				detail.getName(),
+				detail.getCost(),
+				detail.getTrigger(),
+				detail.getReward()
 		);
 	}
+
+//	public List<Establishment> getShopItemList(){
+//		return List.of(
+//				new WheatField(config.getPrices().get("wheat")),
+//				new Cafe(config.getPrices().get("cafe"))
+//				// 今後ここを増やすだけで、ショップと購入ロジックの両方が更新される
+//		);
+//	}
 
 }

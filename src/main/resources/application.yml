@@ -1,5 +1,12 @@
 game:
   prices:
-    wheat: 1
-    cafe: 2
-    bakery: 1 # ???????????????
+    wheat:
+      name: "??"
+      cost: 1
+      trigger: 1
+      reward: 1
+    cafe:
+      name: "???"
+      cost: 2
+      trigger: 3
+      reward: 1

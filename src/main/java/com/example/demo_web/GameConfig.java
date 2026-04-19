@@ -12,5 +12,13 @@ import java.util.Map;
 @Getter
 @Setter
 public class GameConfig {
-	private Map<String, Integer> prices;   // YAMLのprices下のキーと値が自動で入る
+	private Map<String, EstablishmentConfig> prices;   // YAMLのprices下のキーと値が自動で入る
+
+	@Getter @Setter
+	public static class EstablishmentConfig {
+		private String name;
+		private int cost;
+		private int trigger;
+		private int reward;
+	}
 }

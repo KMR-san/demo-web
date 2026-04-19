@@ -1,9 +1,7 @@
 package com.example.demo_web.controller;
 
 import com.example.demo_web.dto.BuyRequest;
-import com.example.demo_web.dto.BuyResult;
 import com.example.demo_web.dto.GameState;
-import com.example.demo_web.model.WheatField;
 import com.example.demo_web.service.MachiService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -27,5 +25,10 @@ public class GameController {
 	public GameState buy(@RequestBody BuyRequest request){
 		String type = request.getType().toLowerCase();
 		return machiService.buyEstablishment(type);
+	}
+
+	@PostMapping("/roll")
+	public GameState roll(){
+		return machiService.rollDice();
 	}
 }
