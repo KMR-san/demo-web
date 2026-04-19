@@ -13,12 +13,14 @@ import java.util.List;
 
 @Service // springがBeanを作成してくれる
 public class MachiService {
+
+	private final EstablishmentFactory factory;
+
 	private int coins = 3; // 初期所持金
 	private List<Establishment> myTown = new ArrayList<>();
 
-	public MachiService(){
-		// 最初から麦畑を１つ持っていることにする
-//		myTown.add(new WheatField());
+	public MachiService(EstablishmentFactory factory){
+		this.factory = factory;
 	}
 
 	public String playTurn(int rolledNumber){
@@ -33,7 +35,7 @@ public class MachiService {
 	public GameState buyEstablishment(String type) {
 		try {
 			// Factoryに指定されたタイプの施設を作ってもらう
-			Establishment newFacility = EstablishmentFactory.create(type);
+			Establishment newFacility = factory.create(type);
 
 			// コインを支払う処理を行う
 			if (this.coins >= newFacility.getCost()) {  // 購入できるかチェック
@@ -53,7 +55,7 @@ public class MachiService {
 	}
 
 	public GameState getGameState(BuyResult result){
-		List<Establishment> shopItems = EstablishmentFactory.getShopItemList();
+		List<Establishment> shopItems = factory.getShopItemList();
 		return new GameState(this.coins, this.myTown, shopItems, result);
 	}
 }
