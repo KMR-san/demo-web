@@ -2,6 +2,7 @@ package com.example.demo_web.service;
 
 import com.example.demo_web.model.Cafe;
 import com.example.demo_web.model.Establishment;
+import com.example.demo_web.model.EstablishmentFactory;
 import com.example.demo_web.model.WheatField;
 import org.springframework.stereotype.Service;
 
@@ -27,16 +28,16 @@ public class MachiService {
 		return "サイコロ：" + rolledNumber + " | 獲得: " + earned + " | 総所持金: " + coins;
 	}
 
-	public String buy(String type){
-		if (type.equals("wheat") && coins >= 1){
-			coins -= 1;
-			myTown.add(new WheatField());
-			return type + "を購入しました！";
-		} else if (type.equals("cafe") && coins >= 2) {
-			coins -= 2;
-			myTown.add(new Cafe());
-			return type + "を購入しました！";
+	public void buyEstablishment(String type) throws IllegalAccessException {
+		// Factoryに指定されたタイプの施設を作ってもらう
+		Establishment newFacility = EstablishmentFactory.create(type);
+
+		// コインを支払う処理を行う
+		if (this.coins >= newFacility.getCost()) {  // 購入できるかチェック
+			this.coins -= newFacility.getCost();
+			myTown.add(newFacility);  // 施設を自分の街に加える
+		} else {
+			// 買えない場合は何もしない
 		}
-		return type + " という施設はありません";
 	}
 }
