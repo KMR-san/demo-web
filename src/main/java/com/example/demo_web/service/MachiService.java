@@ -35,12 +35,15 @@ public class MachiService {
 		// ダイスを振る（１～６のランダム）
 		int diceRoll = new java.util.Random().nextInt(6) + 1;
 		this.lastDiceResult = diceRoll;
-		// 所持金がどれだけ増えるかを計算する
-		for (Establishment facility: myTown){
-			if (facility.getTrigger() == this.lastDiceResult) {
-				this.coins += 1; // いったん１コイン獲得
-			}
-		}
+
+		// 収益計算
+		int totalEarnings = myTown.stream()
+				.mapToInt(facility -> facility.getEarnings(diceRoll))  // 各施設の収益を数値化
+				.sum();   // 合計を取る
+
+		this.coins += totalEarnings;
+
+		// 最新状態を返す
 		return getGameState(null);
 	}
 
