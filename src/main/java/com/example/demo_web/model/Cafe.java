@@ -1,8 +1,8 @@
 package com.example.demo_web.model;
 
 public class Cafe extends Establishment{
-	public Cafe(){
-		super("カフェ", 3, 2);
+	public Cafe(int cost){
+		super("カフェ", 3, cost);
 	}
 
 	@Override

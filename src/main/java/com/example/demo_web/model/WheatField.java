@@ -1,8 +1,8 @@
 package com.example.demo_web.model;
 
 public class WheatField extends Establishment{
-	public WheatField(){
-		super("麦畑", 1, 1);
+	public WheatField(int cost){
+		super("麦畑", 1, cost);
 	}
 
 	@Override
