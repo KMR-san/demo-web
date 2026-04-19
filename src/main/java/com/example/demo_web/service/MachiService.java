@@ -40,20 +40,20 @@ public class MachiService {
 				this.coins -= newFacility.getCost();
 				myTown.add(newFacility);  // 施設を自分の街に加える
 				BuyResult result = new BuyResult(true, "購入成功！", this.coins);
-				List<Establishment> shopItems = EstablishmentFactory.getShopItemList(); // 購入できる施設リスト
-				return new GameState(this.coins, this.myTown, shopItems, result);
+				return getGameState(result);
 			} else {
 				// 買えない場合は何もしない
 				BuyResult result = new BuyResult(false, "お金が足りません", this.coins);
-				List<Establishment> shopItems = EstablishmentFactory.getShopItemList(); // 購入できる施設リスト
-				return new GameState(this.coins, this.myTown, shopItems, result);
+				return getGameState(result);
 			}
-		} catch (IllegalAccessException e){
+		} catch (Exception e){
 			BuyResult result = new BuyResult(false, "購入エラー：" + e.getMessage(), this.coins);
-			List<Establishment> shopItems = EstablishmentFactory.getShopItemList(); // 購入できる施設リスト
-			return new GameState(this.coins, this.myTown, shopItems, result);
+			return getGameState(result);
 		}
+	}
 
-		
+	public GameState getGameState(BuyResult result){
+		List<Establishment> shopItems = EstablishmentFactory.getShopItemList();
+		return new GameState(this.coins, this.myTown, shopItems, result);
 	}
 }
