@@ -25,7 +25,7 @@ public class MachiService {
 	public String playTurn(int rolledNumber){
 		int earned = 0;
 		for (Establishment establishment : myTown){
-			earned += establishment.activate(rolledNumber);
+			earned += establishment.getEarnings(rolledNumber);
 		}
 		coins += earned;
 		return "サイコロ：" + rolledNumber + " | 獲得: " + earned + " | 総所持金: " + coins;
@@ -37,7 +37,7 @@ public class MachiService {
 		this.lastDiceResult = diceRoll;
 		// 所持金がどれだけ増えるかを計算する
 		for (Establishment facility: myTown){
-			if (facility.getTriggerNumber() == this.lastDiceResult) {
+			if (facility.getTrigger() == this.lastDiceResult) {
 				this.coins += 1; // いったん１コイン獲得
 			}
 		}
@@ -45,7 +45,6 @@ public class MachiService {
 	}
 
 	public GameState buyEstablishment(String type) {
-		try {
 			// Factoryに指定されたタイプの施設を作ってもらう
 			Establishment newFacility = factory.create(type);
 
@@ -60,10 +59,6 @@ public class MachiService {
 				BuyResult result = new BuyResult(false, "お金が足りません", this.coins);
 				return getGameState(result);
 			}
-		} catch (Exception e){
-			BuyResult result = new BuyResult(false, "購入エラー：" + e.getMessage(), this.coins);
-			return getGameState(result);
-		}
 	}
 
 	public GameState getGameState(BuyResult result){
