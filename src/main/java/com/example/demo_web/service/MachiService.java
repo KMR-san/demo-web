@@ -1,5 +1,6 @@
 package com.example.demo_web.service;
 
+import com.example.demo_web.dto.BuyResult;
 import com.example.demo_web.model.Cafe;
 import com.example.demo_web.model.Establishment;
 import com.example.demo_web.model.EstablishmentFactory;
@@ -28,16 +29,23 @@ public class MachiService {
 		return "サイコロ：" + rolledNumber + " | 獲得: " + earned + " | 総所持金: " + coins;
 	}
 
-	public void buyEstablishment(String type) throws IllegalAccessException {
-		// Factoryに指定されたタイプの施設を作ってもらう
-		Establishment newFacility = EstablishmentFactory.create(type);
+	public BuyResult buyEstablishment(String type) {
+		try {
+			// Factoryに指定されたタイプの施設を作ってもらう
+			Establishment newFacility = EstablishmentFactory.create(type);
 
-		// コインを支払う処理を行う
-		if (this.coins >= newFacility.getCost()) {  // 購入できるかチェック
-			this.coins -= newFacility.getCost();
-			myTown.add(newFacility);  // 施設を自分の街に加える
-		} else {
-			// 買えない場合は何もしない
+			// コインを支払う処理を行う
+			if (this.coins >= newFacility.getCost()) {  // 購入できるかチェック
+				this.coins -= newFacility.getCost();
+				myTown.add(newFacility);  // 施設を自分の街に加える
+				return new BuyResult(true, "購入成功！", this.coins);
+			} else {
+				// 買えない場合は何もしない
+				return new BuyResult(false, "お金が足りません", this.coins);
+			}
+
+		} catch (IllegalAccessException e){
+			return new BuyResult(false, "購入エラー：" + e.getMessage(), this.coins);
 		}
 	}
 }

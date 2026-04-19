@@ -1,12 +1,11 @@
 package com.example.demo_web.controller;
 
+import com.example.demo_web.dto.BuyRequest;
+import com.example.demo_web.dto.BuyResult;
 import com.example.demo_web.model.WheatField;
 import com.example.demo_web.service.MachiService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class GameController {
@@ -23,9 +22,9 @@ public class GameController {
 		return machiService.playTurn(num);
 	}
 
-	@GetMapping("/buy/{type}")
-	public String buy(@PathVariable String type){
-		machiService.buy(type);
-		return type + "を購入しました！";
+	@PostMapping("/buy")
+	public BuyResult buy(@RequestBody BuyRequest request){
+		String type = request.getType().toLowerCase();
+		return machiService.buyEstablishment(type);
 	}
 }
