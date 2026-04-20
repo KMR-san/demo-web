@@ -5,6 +5,7 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -18,7 +19,7 @@ public class GameConfig {
 	public static class EstablishmentConfig {
 		private String name;
 		private int cost;
-		private int trigger;
+		private List<Integer> triggerNumbers;
 		private int reward;
 	}
 }

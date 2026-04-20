@@ -3,15 +3,17 @@ package com.example.demo_web.model;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.util.List;
+
 @Getter
 @AllArgsConstructor
 public class Establishment {
 	private String name;
-	private int trigger;
 	private int cost;
+	private List<Integer> triggerNumbers;
 	private int reward;
 
 	public int getEarnings(int diceRoll){
-		return (this.trigger == diceRoll) ? this.reward : 0;
+		return (this.triggerNumbers.contains(diceRoll)) ? this.reward : 0;
 	}
 }

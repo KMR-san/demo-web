@@ -1,7 +1,6 @@
 package com.example.demo_web.model;
 
 import com.example.demo_web.GameConfig;
-import org.apache.catalina.LifecycleState;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -27,7 +26,7 @@ public class EstablishmentFactory {
 		return new Establishment(
 				detail.getName(),
 				detail.getCost(),
-				detail.getTrigger(),
+				detail.getTriggerNumbers(),
 				detail.getReward()
 		);
 	}
