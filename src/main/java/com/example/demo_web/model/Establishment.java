@@ -8,6 +8,7 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 public class Establishment {
+	private String id;
 	private String name;
 	private int cost;
 	private List<Integer> triggerNumbers;

@@ -1,21 +1,21 @@
 game:
-  establishment:
-    wheat:
+  establishments:
+    - id: "wheat"
       name: "麦畑"
       cost: 1
       triggerNumbers: 1
       reward: 1
-    ranch:
+    - id: "ranch"
       name: "牧場"
       cost: 1
       triggerNumbers: 2
       reward: 1
-    bakery:
+    - id: "bakery"
       name: "パン屋"
       cost: 1
       triggerNumbers: [2,3]
       reward: 1
-    cafe:
+    - id: "cafe"
       name: "カフェ"
       cost: 2
       triggerNumbers: 3

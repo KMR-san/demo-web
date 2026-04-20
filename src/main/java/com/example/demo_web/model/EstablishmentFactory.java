@@ -16,25 +16,24 @@ public class EstablishmentFactory {
 	}
 
 	public Establishment create(String type) {
-		// Configファイルから指定されたタイプの施設情報を取得
-		GameConfig.EstablishmentConfig detail = config.getPrices().get(type);
-
-		if (detail == null){
-			throw new IllegalArgumentException("未定義の施設タイプです：" + type);
-		}
-
-		return new Establishment(
-				detail.getName(),
-				detail.getCost(),
-				detail.getTriggerNumbers(),
-				detail.getReward()
-		);
+		return config.getEstablishments().stream()  // 全施設リストを流す
+				.filter(c -> c.getId().equals(type))  // idが一致するものだけを抽出
+				.findFirst()  // 最初に見つかった１つを取る
+				// Config（設計図）をEstablishmentインスタンスに変換（Map）
+				.map(c -> new Establishment(
+						c.getId(),
+						c.getName(),
+						c.getCost(),
+						c.getTriggerNumbers(),
+						c.getReward()
+				))
+				.orElseThrow(() -> new RuntimeException("施設が見つかりません： " + type));
 	}
 
 	public List<Establishment> getShopItemList(){
-		return config.getPrices().keySet().stream()  // Pricesのキーだけの集合をstream(ベルトコンベア）に乗せる
-				.map(this::create)  // 各キーに対してcreate(type)を実行してEstablishmentオブジェクトに変換
-				.collect(Collectors.toList());  // Establishmentオブジェクトを再びリストとして箱詰めする
+		return config.getEstablishments().stream()
+				.map(c -> create(c.getId()))
+				.collect(Collectors.toList());
 	}
 
 }
