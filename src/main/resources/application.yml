@@ -1,5 +1,5 @@
 game:
-  prices:
+  establishment:
     wheat:
       name: "麦畑"
       cost: 1
