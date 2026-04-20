@@ -27,6 +27,16 @@ dependencies {
 	testAnnotationProcessor 'org.projectlombok:lombok'
 }
 
+// コンパイル時の文字コードをUTF-8に固定
+tasks.withType(JavaCompile){
+	options.encoding = 'UTF-8'
+}
+
+// 実行時（bootRun）の文字コードをUTF-8に固定
+tasks.withType(JavaExec){
+	jvmArgs('-Dfile.encoding=UTF-8')
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
 }
