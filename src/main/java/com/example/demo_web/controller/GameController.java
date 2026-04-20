@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/api")  // すべてのメソッドの先頭に/apiがつく
 public class GameController {
 
 	private final MachiService machiService;
@@ -16,9 +17,9 @@ public class GameController {
 		this.machiService = machiService;
 	}
 
-	@GetMapping("/dice") // ブラウザで /diceにあくせすしたときに動く
-	public String rollDice(@RequestParam(name = "num") int num){
-		return machiService.playTurn(num);
+	@GetMapping("/game")
+	public GameState getGameState(){
+		return machiService.getGameState(null);
 	}
 
 	@PostMapping("/buy")
